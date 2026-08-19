@@ -1,32 +1,47 @@
-__pycache__/
-*.py[cod]
-
+# Python virtual environments
 venv/
 .venv/
 env/
+render-test/
 
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Environment variables
 .env
 .env.*
-!.env.example
 
-*.log
-logs/
-
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
+# IDE
 .vscode/
 .idea/
 
+# OS
 .DS_Store
+Thumbs.db
 
-uploads/
+# Python build
+build/
+dist/
+*.egg-info/
 
+# Logs
+*.log
+
+# Local databases
 *.db
 *.sqlite
 *.sqlite3
 
-build/
-dist/
-*.egg-info/
+# Uploads
+uploads/
+
+# Chroma / vector database
+chroma/
+chroma_db/
+.chromadb/
+
+# Model/cache files
+.cache/
+huggingface/
