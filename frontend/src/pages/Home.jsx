@@ -15,6 +15,25 @@ import ChatWindow from "../components/ChatWindow";
 import ChatInput from "../components/ChatInput";
 
 
+// ==========================================================
+// BACKEND API URL
+// ==========================================================
+
+const API_BASE_URL =
+  import.meta.env.VITE_API_URL;
+
+
+// ==========================================================
+// SAFETY CHECK
+// ==========================================================
+
+if (!API_BASE_URL) {
+  console.error(
+    "VITE_API_URL is not configured."
+  );
+}
+
+
 function Home() {
 
   const {
@@ -71,10 +90,6 @@ function Home() {
     if (loadingConversation) {
       return;
     }
-
-
-    // Small delay allows React to finish
-    // rendering the new message/tool event.
 
     requestAnimationFrame(() => {
 
@@ -147,9 +162,15 @@ function Home() {
           );
 
 
+          // ==================================================
+          // PRODUCTION BACKEND URL
+          // ==================================================
+
           const response =
             await fetch(
-              `http://localhost:8000/history/${conversationId}`,
+              `${API_BASE_URL}/history/${encodeURIComponent(
+                conversationId
+              )}`,
               {
                 signal:
                   controller.signal,
@@ -240,6 +261,7 @@ function Home() {
             normalizedMessages
           );
 
+
         } catch (error) {
 
           // ==================================================
@@ -263,6 +285,7 @@ function Home() {
 
 
           setMessages([]);
+
 
         } finally {
 
@@ -404,7 +427,7 @@ function Home() {
 
         const response =
           await fetch(
-            "http://localhost:8000/chat/",
+            `${API_BASE_URL}/chat/`,
             {
               method:
                 "POST",
@@ -647,8 +670,6 @@ function Home() {
 
         {/* ====================================================
             CHAT CONTENT
-
-            THIS IS NOW THE ONLY SCROLL CONTAINER.
         ==================================================== */}
 
         <div
@@ -693,8 +714,6 @@ function Home() {
 
           {/* ==================================================
               AUTO-SCROLL ANCHOR
-
-              Always stays at the bottom of the conversation.
           ================================================== */}
 
           <div

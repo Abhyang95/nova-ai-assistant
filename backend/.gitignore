@@ -45,3 +45,8 @@ chroma_db/
 # Model/cache files
 .cache/
 huggingface/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
