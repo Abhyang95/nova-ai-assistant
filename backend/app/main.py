@@ -39,7 +39,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://nova-ai-assistant-brown.vercel.app",
+        "https://nova-ai-assistant-efob.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -52,9 +52,7 @@ app.add_middleware(
 # ============================================================
 
 app.include_router(chat_router)
-
 app.include_router(history_router)
-
 app.include_router(memory_router)
 
 
@@ -64,14 +62,18 @@ app.include_router(memory_router)
 
 @app.get("/")
 def root():
-
     return {
         "message": "Nova AI Backend is running"
     }
+
+
+# ============================================================
+# HEALTH CHECK
+# ============================================================
 
 @app.get("/health")
 def health():
     return {
         "status": "ok",
         "service": "Nova Backend"
-    }    
+    }
